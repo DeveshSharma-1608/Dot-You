@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Dot — Interactive Dot Art Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="dotCanvas" aria-label="Interactive dot art canvas"></canvas>
+
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+    <div class="drop-box">
+      <div class="drop-ring">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+      </div>
+      <span class="drop-title">Drop any image to generate dot art</span>
+      <span class="drop-sub">Supports PNG, JPG, WebP</span>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">LUMINA DOT</span>
+      <span class="brand-tag" id="dotCountTag">0 dots</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="togglePanelBtn" class="icon-btn" type="button" title="Toggle Studio Controls">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+          <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" />
+        </svg>
+        <span>Controls</span>
+      </button>
+      <button id="hideUiBtn" class="icon-btn" type="button" title="Hide all UI (Press H)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+          <line x1="1" y1="1" x2="23" y2="23" />
+        </svg>
+        <span>Hide UI</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Studio Panel -->
+  <aside class="studio-panel" id="studioPanel" aria-label="Dot Art Generator Controls">
+    <div class="panel-header">
+      <span class="panel-title">Studio</span>
+      <span class="panel-badge">Interactive</span>
+    </div>
+
+    <div class="panel-section">
+      <label class="upload-zone" for="imageInput">
+        <div class="upload-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" ry="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+        </div>
+        <span class="upload-title">Upload or Drop Image</span>
+        <span class="upload-sub">PNG, JPG, WebP · Local &amp; instant</span>
+        <input id="imageInput" type="file" accept="image/*" hidden />
+      </label>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Color Style</div>
+      <div class="segmented" id="colorModeGroup" role="group" aria-label="Color Mode">
+        <button type="button" data-mode="true" class="active">Original</button>
+        <button type="button" data-mode="white">White</button>
+        <button type="button" data-mode="neon">Neon</button>
+      </div>
+    </div>
+
+    <div class="panel-section sliders">
+      <label class="slider-row">
+        <div class="slider-head">
+          <span>Detail &amp; Density</span>
+          <span class="val-pill" id="densityVal">High</span>
+        </div>
+        <input id="densitySlider" type="range" min="1" max="3" step="1" value="2" />
+      </label>
+
+      <label class="slider-row">
+        <div class="slider-head">
+          <span>Dot Size</span>
+          <span class="val-pill" id="sizeVal">1.0x</span>
+        </div>
+        <input id="sizeSlider" type="range" min="0.5" max="2.4" step="0.1" value="1.0" />
+      </label>
+
+      <label class="slider-row">
+        <div class="slider-head">
+          <span>Glow</span>
+          <span class="val-pill" id="glowVal">Subtle</span>
+        </div>
+        <input id="glowSlider" type="range" min="0" max="2" step="0.1" value="0.7" />
+      </label>
+
+      <label class="slider-row">
+        <div class="slider-head">
+          <span>Edge Blend</span>
+          <span class="val-pill" id="edgeVal">8%</span>
+        </div>
+        <input id="edgeSlider" type="range" min="0" max="30" step="1" value="8" />
+      </label>
+    </div>
+
+    <div class="panel-actions">
+      <button id="reformBtn" class="btn-primary" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10" />
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+        </svg>
+        <span>Reform</span>
+      </button>
+      <button id="motionBtn" class="btn-secondary" type="button">Drift: On</button>
+      <button id="downloadBtn" class="btn-secondary" type="button" title="Save current dot art as PNG">Export PNG</button>
+      <button id="resetImgBtn" class="btn-secondary" type="button" title="Restore default portrait">Default</button>
+    </div>
+  </aside>
+
+  <div class="bottom-hint" id="bottomHint">Move cursor to ripple · Click to scatter · Drop any image · Press H to hide UI</div>
+
+  <!-- Subtle restore button when UI is hidden -->
+  <button id="showUiBtn" class="show-ui-pill hidden" type="button" title="Show Studio UI (Press H)">Show UI</button>
+
+  <script src="image-data.js"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>
